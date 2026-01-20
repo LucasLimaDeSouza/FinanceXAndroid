@@ -38,6 +38,12 @@ android {
     buildFeatures {
         compose = true
     }
+
+    testOptions {
+        unitTests {
+            isReturnDefaultValues = true // IMPORTANTE!
+        }
+    }
 }
 
 dependencies {
@@ -64,6 +70,17 @@ dependencies {
     implementation("io.ktor:ktor-serialization-kotlinx-json:$ktorVersion")
     implementation("org.slf4j:slf4j-android:1.7.36")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.0")
+
+    // TESTES UNITARIOS
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
+    testImplementation("androidx.arch.core:core-testing:2.2.0")
+
+    // MOCKK
+    val MockKVersion = "1.13.8"
+    testImplementation("io.mockk:mockk:$MockKVersion")
+    testImplementation("io.mockk:mockk-android:$MockKVersion")
+    testImplementation("io.mockk:mockk-agent-jvm:1.13.8")
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
